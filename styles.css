@@ -1,0 +1,22 @@
+
+document.getElementById('quoteForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const values = {
+    name: document.getElementById('name').value.trim(),
+    company: document.getElementById('company').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    phone: document.getElementById('phone').value.trim(),
+    service: document.getElementById('service').value,
+    details: document.getElementById('details').value.trim()
+  };
+  const subject = encodeURIComponent('Quotation Request - ' + (values.company || values.name || 'Website Enquiry'));
+  const body = encodeURIComponent(`Name: ${values.name}
+Company: ${values.company}
+Email: ${values.email}
+Phone: ${values.phone}
+Service Required: ${values.service}
+
+Project Details:
+${values.details}`);
+  window.location.href = `mailto:tesilatechnologies@gmail.com?subject=${subject}&body=${body}`;
+});
